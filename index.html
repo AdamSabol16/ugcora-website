@@ -262,11 +262,9 @@
     .transition-band {
       position: relative;
       overflow: hidden;
-      padding: clamp(15px, 2vw, 24px) 0;
+      padding: clamp(14px, 1.8vw, 22px) 0;
       border-top: 1px solid var(--line);
       border-bottom: 1px solid var(--line);
-      -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
-      mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
     }
     .transition-band::before {
       content: "";
@@ -302,44 +300,89 @@
       background: linear-gradient(90deg, #101010, #171717 50%, #101010);
     }
     .transition-band--outline::before { animation-duration: 12s; animation-direction: reverse; }
-    .transition-track {
+    .transition-art {
       position: relative;
       z-index: 1;
-      display: flex;
-      width: max-content;
-      animation: marquee 34s linear infinite;
-      will-change: transform;
+      width: min(100% - 44px, 1040px);
+      height: 72px;
+      display: grid;
+      place-items: center;
+      margin: 0 auto;
     }
-    .transition-band--outline .transition-track { animation-direction: reverse; animation-duration: 42s; }
-    .transition-group {
-      display: flex;
-      flex: 0 0 auto;
-      align-items: center;
-      gap: clamp(22px, 4vw, 54px);
-      padding-right: clamp(22px, 4vw, 54px);
-    }
-    .transition-group span {
-      color: var(--white);
-      font-size: clamp(24px, 3.2vw, 40px);
-      font-weight: 900;
-      letter-spacing: -.055em;
-      line-height: 1;
-      white-space: nowrap;
-    }
-    .transition-group .transition-slogan strong { color: var(--lime); font-weight: inherit; }
-    .transition-group .transition-symbol {
-      color: var(--lime);
-      font-size: clamp(20px, 2.5vw, 30px);
-    }
-    .transition-band:hover .transition-track { animation-play-state: paused; }
-    .visually-hidden {
-      width: 1px;
+    .transition-art::before {
+      content: "";
+      width: 82%;
       height: 1px;
       position: absolute;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-      clip-path: inset(50%);
+      background: linear-gradient(90deg, transparent, rgba(215,255,0,.2), rgba(215,255,0,.8), rgba(215,255,0,.2), transparent);
+      transform-origin: center;
+      animation: lightline 4s ease-in-out infinite alternate;
+    }
+    .transition-band--outline .transition-art::before {
+      width: 90%;
+      background: repeating-linear-gradient(90deg, transparent 0 9px, rgba(215,255,0,.6) 9px 10px, transparent 10px 18px);
+      animation: dotted-line 8s linear infinite;
+    }
+    .transition-emblem {
+      width: 52px;
+      height: 52px;
+      position: relative;
+      z-index: 1;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(215,255,0,.48);
+      border-radius: 50%;
+      background: var(--black);
+      box-shadow: 0 0 28px rgba(215,255,0,.12);
+    }
+    .transition-emblem::before {
+      content: "";
+      position: absolute;
+      inset: -8px;
+      border: 1px solid rgba(215,255,0,.24);
+      border-top-color: var(--lime);
+      border-radius: 50%;
+      animation: orbit 14s linear infinite;
+    }
+    .transition-emblem::after {
+      content: "";
+      width: 5px;
+      height: 5px;
+      position: absolute;
+      top: -10px;
+      left: calc(50% - 2.5px);
+      border-radius: 50%;
+      background: var(--lime);
+      box-shadow: 0 0 10px rgba(215,255,0,.8);
+    }
+    .transition-logo { width: 18px; height: 30px; object-fit: contain; }
+    .transition-flare {
+      width: 7px;
+      height: 7px;
+      position: absolute;
+      top: calc(50% - 3.5px);
+      border-radius: 50%;
+      background: var(--lime);
+      box-shadow: 0 0 16px rgba(215,255,0,.8);
+      animation: flare 2.8s ease-in-out infinite alternate;
+    }
+    .transition-flare--left { left: 18%; }
+    .transition-flare--right { right: 18%; animation-delay: .8s; }
+    .transition-band--outline .transition-emblem {
+      width: 46px;
+      height: 46px;
+      border-radius: 11px;
+      transform: rotate(45deg);
+    }
+    .transition-band--outline .transition-logo { transform: rotate(-45deg); }
+    .transition-band--outline .transition-flare { width: 4px; height: 4px; }
+    .transition-band:hover .transition-emblem { box-shadow: 0 0 38px rgba(215,255,0,.24); }
+    .transition-band:hover .transition-flare { animation-duration: 1.4s; }
+    .transition-band--outline:hover .transition-art::before { animation-duration: 3s; }
+    @media (max-width: 600px) {
+      .transition-art { height: 60px; }
+      .transition-flare--left { left: 12%; }
+      .transition-flare--right { right: 12%; }
     }
 
     .process { border-top: 1px solid var(--line); }
@@ -739,12 +782,18 @@
       from { opacity: 0; transform: translateY(-10px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    @keyframes marquee {
-      to { transform: translateX(-50%); }
-    }
     @keyframes transition-glow {
       from { transform: translateX(0) scale(.8); opacity: .35; }
       to { transform: translateX(360%) scale(1.2); opacity: 1; }
+    }
+    @keyframes lightline {
+      from { transform: scaleX(.55); opacity: .4; }
+      to { transform: scaleX(1); opacity: 1; }
+    }
+    @keyframes dotted-line { to { background-position: 36px 0; } }
+    @keyframes flare {
+      from { opacity: .4; transform: scale(.7); }
+      to { opacity: 1; transform: scale(1.25); }
     }
     @keyframes rise-in {
       from { opacity: 0; transform: translateY(18px); }
@@ -787,8 +836,6 @@
       .hero-bottom { font-size: 10px; letter-spacing: .4px; }
       .services { grid-template-columns: 1fr; gap: 10px; }
       .service { min-height: 205px; }
-      .transition-band { padding: 14px 0; }
-      .transition-group span { font-size: clamp(22px, 6.5vw, 30px); }
       .section-action { align-items: flex-start; flex-direction: column; }
       .process-grid { grid-template-columns: 1fr; }
       .process-step { min-height: 200px; border-right: 0; border-bottom: 1px solid var(--line); }
@@ -824,8 +871,12 @@
         transform: none !important;
       }
       .scroll-progress span { transition: none !important; }
-      .transition-track { animation: none !important; transform: none !important; }
       .transition-band::before { animation: none !important; opacity: .5; transform: none !important; }
+      .transition-art::before,
+      .transition-emblem::before,
+      .transition-flare { animation: none !important; }
+      .transition-emblem::before { transform: none !important; }
+      .transition-flare { opacity: .7; transform: none !important; }
     }
   </style>
 </head>
@@ -910,17 +961,11 @@
       </div>
     </section>
 
-    <div class="transition-band transition-band--accent reveal">
-      <p class="visually-hidden">Od nápadu k autentickému obsahu.</p>
-      <div class="transition-track" aria-hidden="true">
-        <div class="transition-group">
-          <span class="transition-slogan">OD NÁPADU <strong>K AUTENTICKÉMU OBSAHU.</strong></span>
-          <span class="transition-symbol">✳</span>
-        </div>
-        <div class="transition-group">
-          <span class="transition-slogan">OD NÁPADU <strong>K AUTENTICKÉMU OBSAHU.</strong></span>
-          <span class="transition-symbol">✳</span>
-        </div>
+    <div class="transition-band transition-band--accent reveal" aria-hidden="true">
+      <div class="transition-art">
+        <span class="transition-flare transition-flare--left"></span>
+        <span class="transition-emblem"><img class="transition-logo" src="assets/ugcora-mark.png" alt=""></span>
+        <span class="transition-flare transition-flare--right"></span>
       </div>
     </div>
 
@@ -1040,17 +1085,11 @@
       </div>
     </section>
 
-    <div class="transition-band transition-band--outline reveal">
-      <p class="visually-hidden">Content that connects.</p>
-      <div class="transition-track" aria-hidden="true">
-        <div class="transition-group">
-          <span class="transition-slogan">CONTENT THAT <strong>CONNECTS.</strong></span>
-          <span class="transition-symbol">↗</span>
-        </div>
-        <div class="transition-group">
-          <span class="transition-slogan">CONTENT THAT <strong>CONNECTS.</strong></span>
-          <span class="transition-symbol">↗</span>
-        </div>
+    <div class="transition-band transition-band--outline reveal" aria-hidden="true">
+      <div class="transition-art">
+        <span class="transition-flare transition-flare--left"></span>
+        <span class="transition-emblem"><img class="transition-logo" src="assets/ugcora-mark.png" alt=""></span>
+        <span class="transition-flare transition-flare--right"></span>
       </div>
     </div>
 
