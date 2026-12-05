@@ -268,6 +268,30 @@
       -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
       mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
     }
+    .transition-band::before {
+      content: "";
+      width: 42%;
+      position: absolute;
+      z-index: 0;
+      top: -50%;
+      bottom: -50%;
+      left: -42%;
+      background: radial-gradient(ellipse, rgba(215,255,0,.16), transparent 68%);
+      filter: blur(18px);
+      pointer-events: none;
+      animation: transition-glow 9s ease-in-out infinite alternate;
+    }
+    .transition-band::after {
+      content: "";
+      height: 1px;
+      position: absolute;
+      z-index: 0;
+      right: 7%;
+      bottom: 0;
+      left: 7%;
+      background: linear-gradient(90deg, transparent, rgba(215,255,0,.28), transparent);
+      pointer-events: none;
+    }
     .transition-band--accent {
       border-color: rgba(215,255,0,.22);
       background:
@@ -277,7 +301,10 @@
     .transition-band--outline {
       background: linear-gradient(90deg, #101010, #171717 50%, #101010);
     }
+    .transition-band--outline::before { animation-duration: 12s; animation-direction: reverse; }
     .transition-track {
+      position: relative;
+      z-index: 1;
       display: flex;
       width: max-content;
       animation: marquee 34s linear infinite;
@@ -715,6 +742,10 @@
     @keyframes marquee {
       to { transform: translateX(-50%); }
     }
+    @keyframes transition-glow {
+      from { transform: translateX(0) scale(.8); opacity: .35; }
+      to { transform: translateX(360%) scale(1.2); opacity: 1; }
+    }
     @keyframes rise-in {
       from { opacity: 0; transform: translateY(18px); }
       to { opacity: 1; transform: translateY(0); }
@@ -794,6 +825,7 @@
       }
       .scroll-progress span { transition: none !important; }
       .transition-track { animation: none !important; transform: none !important; }
+      .transition-band::before { animation: none !important; opacity: .5; transform: none !important; }
     }
   </style>
 </head>
@@ -878,7 +910,7 @@
       </div>
     </section>
 
-    <div class="transition-band transition-band--accent">
+    <div class="transition-band transition-band--accent reveal">
       <p class="visually-hidden">Stratégia, kreativita, tvorba a spojenie.</p>
       <div class="transition-track" aria-hidden="true">
         <div class="transition-group">
@@ -1012,7 +1044,7 @@
       </div>
     </section>
 
-    <div class="transition-band transition-band--outline">
+    <div class="transition-band transition-band--outline reveal">
       <p class="visually-hidden">Autentický obsah, skutočné príbehy, lepšie spojenie.</p>
       <div class="transition-track" aria-hidden="true">
         <div class="transition-group">
