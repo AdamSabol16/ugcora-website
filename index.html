@@ -45,17 +45,23 @@
       gap: 30px;
     }
     .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
       color: var(--lime);
       font-size: 26px;
       font-weight: 900;
       letter-spacing: -1.6px;
       line-height: 1;
+      transition: transform .25s ease;
     }
+    .logo:hover { transform: translateY(-2px); }
+    .logo-mark { display: block; width: auto; height: 32px; }
     .nav-links {
       display: flex;
       align-items: center;
       gap: clamp(18px, 3vw, 42px);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
       letter-spacing: 1.1px;
     }
@@ -78,7 +84,7 @@
     .eyebrow, .section-label {
       margin: 0 0 22px;
       color: var(--lime);
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 700;
       letter-spacing: 2.4px;
       text-transform: uppercase;
@@ -90,13 +96,15 @@
       font-weight: 900;
       line-height: .84;
       letter-spacing: -.085em;
+      animation: headline-in .9s .12s both;
     }
     h1 span { color: var(--lime); }
     .hero-text {
       max-width: 450px;
       margin: 0 0 30px;
       color: var(--gray);
-      font-size: clamp(15px, 1.5vw, 18px);
+      font-size: clamp(17px, 1.7vw, 20px);
+      animation: fade-in .7s .35s both;
     }
     .button {
       display: inline-flex;
@@ -107,7 +115,7 @@
       padding: 0 22px;
       background: var(--lime);
       color: var(--black);
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 800;
       letter-spacing: 1px;
       transition: background .2s ease, color .2s ease, transform .2s ease;
@@ -130,8 +138,12 @@
       border: 1px solid var(--line);
       border-radius: 50%;
     }
-    .hero-art::before { inset: 12%; }
-    .hero-art::after { inset: 25%; border-color: rgba(215, 255, 0, .35); }
+    .hero-art::before { inset: 12%; border-top-color: rgba(215, 255, 0, .7); }
+    .hero-art::after {
+      inset: 25%;
+      border-color: rgba(215, 255, 0, .35);
+      border-bottom-color: var(--lime);
+    }
     .art-core {
       width: 35%;
       aspect-ratio: 1;
@@ -145,22 +157,24 @@
       letter-spacing: -.1em;
       box-shadow: 0 0 80px rgba(215, 255, 0, .17);
     }
+    .hero-mark { display: block; width: 32%; height: 58%; object-fit: contain; }
     .orbit-dot {
-      width: 13px;
-      height: 13px;
+      width: 15px;
+      height: 15px;
       position: absolute;
       top: 16%;
       right: 24%;
       border-radius: 50%;
       background: var(--lime);
       box-shadow: 0 0 24px rgba(215, 255, 0, .8);
+      animation: dot-breathe 2.6s ease-in-out infinite;
     }
     .art-note {
       position: absolute;
       right: 0;
       bottom: 8%;
       color: var(--gray);
-      font-size: 9px;
+      font-size: 11px;
       letter-spacing: 1.4px;
       text-transform: uppercase;
     }
@@ -172,7 +186,7 @@
       display: flex;
       justify-content: space-between;
       color: var(--gray);
-      font-size: 9px;
+      font-size: 11px;
       letter-spacing: 1.8px;
       text-transform: uppercase;
     }
@@ -191,7 +205,7 @@
       line-height: .98;
       letter-spacing: -.065em;
     }
-    .intro { max-width: 560px; margin: 0; color: var(--gray); font-size: 15px; }
+    .intro { max-width: 560px; margin: 0; color: var(--gray); font-size: clamp(16px, 1.35vw, 18px); }
     .services {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -208,9 +222,39 @@
       transition: border-color .25s ease, transform .25s ease;
     }
     .service:hover { transform: translateY(-5px); border-color: rgba(215,255,0,.7); }
-    .service-number { color: var(--lime); font-size: 10px; letter-spacing: 1.3px; }
+    .service-number { color: var(--lime); font-size: 12px; letter-spacing: 1.3px; }
     .service h3 { margin: auto 0 10px; font-size: 22px; letter-spacing: -.5px; }
-    .service p { max-width: 310px; margin: 0; color: var(--gray); font-size: 13px; }
+    .service p { max-width: 310px; margin: 0; color: var(--gray); font-size: 15px; }
+    .section-action {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      margin-top: 30px;
+    }
+    .section-action p { margin: 0; color: var(--gray); font-size: 15px; }
+
+    .process { border-top: 1px solid var(--line); }
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      margin-top: 52px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .process-step {
+      min-height: 250px;
+      display: flex;
+      flex-direction: column;
+      padding: 28px 22px;
+      border-right: 1px solid var(--line);
+      transition: background .25s ease;
+    }
+    .process-step:last-child { border-right: 0; }
+    .process-step:hover { background: rgba(215,255,0,.035); }
+    .process-number { color: var(--lime); font-size: 12px; letter-spacing: 1.5px; }
+    .process-step h3 { margin: auto 0 12px; font-size: 19px; line-height: 1.2; }
+    .process-step p { margin: 0; color: var(--gray); font-size: 14px; }
 
     .portfolio {
       border-top: 1px solid var(--line);
@@ -240,7 +284,7 @@
       padding: 8px 10px;
       background: var(--black);
       color: var(--white);
-      font-size: 8px;
+      font-size: 10px;
       font-weight: 800;
       letter-spacing: .8px;
     }
@@ -292,7 +336,7 @@
     }
     .product-object span {
       color: #252525;
-      font-size: clamp(8px, 1vw, 12px);
+      font-size: clamp(10px, 1vw, 13px);
       font-weight: 800;
       letter-spacing: 1px;
       line-height: 1.2;
@@ -349,7 +393,7 @@
       bottom: 5%;
       left: 8%;
       color: white;
-      font-size: clamp(6px, .75vw, 9px);
+      font-size: clamp(9px, .8vw, 11px);
       font-weight: 800;
       letter-spacing: .7px;
       line-height: 1.3;
@@ -391,11 +435,11 @@
       gap: 15px;
       padding: 19px 0 0;
     }
-    .demo-type { color: var(--lime); font-size: 9px; letter-spacing: 1.3px; }
+    .demo-type { color: var(--lime); font-size: 11px; letter-spacing: 1.3px; }
     .demo-caption h3 { margin: 7px 0 0; font-size: 19px; letter-spacing: -.4px; }
     .demo-arrow { color: var(--lime); font-size: 18px; transition: transform .2s ease; }
     .demo-card:hover .demo-arrow { transform: translate(3px, -3px); }
-    .demo-description { margin: 8px 0 0; color: var(--gray); font-size: 12px; }
+    .demo-description { margin: 8px 0 0; color: var(--gray); font-size: 14px; }
 
     .audience { padding: 0; }
     .audience-panel {
@@ -419,17 +463,79 @@
     .creators-card .button { margin-top: 32px; }
     .audience-card h2 { font-size: clamp(36px, 5vw, 64px); }
 
-    .contact { text-align: center; }
-    .contact .container { display: flex; flex-direction: column; align-items: center; }
-    .contact h2 { max-width: 760px; margin-bottom: 22px; }
-    .contact .intro { margin-bottom: 30px; }
+    .contact {
+      position: relative;
+      overflow: hidden;
+      border-top: 1px solid var(--line);
+      text-align: center;
+    }
+    .contact::before {
+      content: "";
+      width: min(660px, 85vw);
+      aspect-ratio: 1;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      border: 1px solid rgba(215,255,0,.08);
+      border-radius: 50%;
+      box-shadow: 0 0 0 70px rgba(215,255,0,.018), 0 0 0 140px rgba(215,255,0,.012);
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+    }
+    .contact-layout {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .contact-copy { display: flex; flex-direction: column; align-items: center; }
+    .contact-copy h2 { max-width: 760px; margin-bottom: 22px; }
+    .contact-copy .intro { margin-bottom: 30px; }
+    .contact-button {
+      min-height: 60px;
+      gap: 22px;
+      padding: 0 28px;
+      font-size: 13px;
+      box-shadow: 0 0 0 0 rgba(215,255,0,.2);
+      transition: background .2s ease, color .2s ease, transform .2s ease, box-shadow .25s ease;
+    }
+    .contact-button:hover { box-shadow: 0 0 0 9px rgba(215,255,0,.08); }
+    .contact-email { margin-top: 16px; color: var(--gray); font-size: 15px; letter-spacing: .3px; }
     .contact-mark {
       display: block;
-      margin-top: 52px;
+      margin-top: 32px;
       color: var(--gray);
-      font-size: 10px;
-      letter-spacing: 2px;
+      font-size: 11px;
+      letter-spacing: 1.5px;
     }
+    .faq { border-top: 1px solid var(--line); }
+    .faq-list { max-width: 950px; margin: 46px 0 0 auto; border-top: 1px solid var(--line); }
+    .faq-item { border-bottom: 1px solid var(--line); }
+    .faq-item summary {
+      position: relative;
+      padding: 21px 42px 21px 0;
+      cursor: pointer;
+      list-style: none;
+      font-size: clamp(17px, 2vw, 21px);
+      font-weight: 700;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after {
+      content: "+";
+      position: absolute;
+      top: 50%;
+      right: 4px;
+      color: var(--lime);
+      font-size: 23px;
+      font-weight: 400;
+      transform: translateY(-50%);
+      transition: transform .2s ease;
+    }
+    .faq-item[open] summary::after { transform: translateY(-50%) rotate(45deg); }
+    .faq-item p { max-width: 740px; margin: 0 42px 22px 0; color: var(--gray); font-size: 15px; }
+    .faq-action { justify-content: flex-end; }
+    .faq-action p { margin-right: auto; }
 
     footer { border-top: 1px solid var(--line); padding: 26px 0; }
     .footer-content {
@@ -438,16 +544,80 @@
       justify-content: space-between;
       gap: 18px;
       color: var(--gray);
-      font-size: 10px;
+      font-size: 12px;
       letter-spacing: 1px;
     }
     .footer-content .logo { color: var(--lime); }
 
+    .hero-art::before { animation: orbit 32s linear infinite; }
+    .hero-art::after { animation: orbit 24s linear infinite reverse; }
+    .art-core { animation: glow 5s ease-in-out infinite alternate; }
+    .art-note { animation: fade-in .8s .65s both; }
+    .contact::before { animation: ring-breathe 9s ease-in-out infinite alternate; }
+    .has-motion .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity .65s ease, transform .65s cubic-bezier(.2,.7,.2,1);
+    }
+    .has-motion .reveal.is-visible { opacity: 1; transform: translateY(0); }
+    .has-motion .service,
+    .has-motion .process-step,
+    .has-motion .demo-card,
+    .has-motion .faq-item,
+    .has-motion .audience-card {
+      opacity: 0;
+      transform: translateY(15px);
+      transition: opacity .5s ease, transform .5s ease;
+    }
+    .has-motion .reveal.is-visible .service,
+    .has-motion .reveal.is-visible .process-step,
+    .has-motion .reveal.is-visible .demo-card,
+    .has-motion .reveal.is-visible .faq-item,
+    .has-motion .reveal.is-visible .audience-card {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .has-motion .reveal.is-visible .service:nth-child(2),
+    .has-motion .reveal.is-visible .process-step:nth-child(2),
+    .has-motion .reveal.is-visible .demo-card:nth-child(2),
+    .has-motion .reveal.is-visible .faq-item:nth-child(2),
+    .has-motion .reveal.is-visible .audience-card:nth-child(2) { transition-delay: .08s; }
+    .has-motion .reveal.is-visible .service:nth-child(3),
+    .has-motion .reveal.is-visible .process-step:nth-child(3),
+    .has-motion .reveal.is-visible .demo-card:nth-child(3),
+    .has-motion .reveal.is-visible .faq-item:nth-child(3) { transition-delay: .16s; }
+    .has-motion .reveal.is-visible .process-step:nth-child(4),
+    .has-motion .reveal.is-visible .faq-item:nth-child(4) { transition-delay: .24s; }
+    .has-motion .reveal.is-visible .faq-item:nth-child(5) { transition-delay: .32s; }
+
+    @keyframes orbit { to { transform: rotate(360deg); } }
+    @keyframes glow {
+      from { box-shadow: 0 0 55px rgba(215,255,0,.12); }
+      to { box-shadow: 0 0 95px rgba(215,255,0,.3); }
+    }
+    @keyframes dot-breathe {
+      0%, 100% { transform: scale(.85); box-shadow: 0 0 12px rgba(215,255,0,.55); }
+      50% { transform: scale(1.15); box-shadow: 0 0 28px rgba(215,255,0,.95); }
+    }
+    @keyframes ring-breathe {
+      from { opacity: .65; transform: translate(-50%, -50%) scale(.96); }
+      to { opacity: 1; transform: translate(-50%, -50%) scale(1.04); }
+    }
+    @keyframes headline-in {
+      from { opacity: 0; transform: translateY(28px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fade-in {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
     @keyframes rise-in {
       from { opacity: 0; transform: translateY(18px); }
       to { opacity: 1; transform: translateY(0); }
     }
     @media (max-width: 800px) {
+      .nav { gap: 18px; }
+      .nav-links { gap: 12px; font-size: 10px; letter-spacing: .6px; }
       .hero {
         min-height: 690px;
         grid-template-columns: 1fr;
@@ -461,6 +631,9 @@
       .section-heading .intro { margin-top: 5px; }
       .services { margin-top: 38px; }
       .service { min-height: 235px; }
+      .process-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .process-step:nth-child(2) { border-right: 0; }
+      .process-step:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
       .portfolio-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; }
       .demo-visual { aspect-ratio: .95; }
       .audience-panel { min-height: auto; }
@@ -470,22 +643,30 @@
       :root { --page-gutter: 22px; }
       .nav { min-height: 70px; gap: 15px; }
       .logo { font-size: 23px; }
-      .nav-links { gap: 10px; font-size: 8px; letter-spacing: .35px; }
+      .nav { flex-wrap: wrap; padding: 14px 0; row-gap: 12px; }
+      .nav-links { width: 100%; justify-content: space-between; gap: 8px; font-size: 10px; letter-spacing: .25px; }
       .nav-links a[href="#pre-koho"] { display: none; }
       .hero { min-height: 690px; padding-top: 72px; padding-bottom: 85px; }
       h1 { font-size: clamp(58px, 14vw, 86px); letter-spacing: -.08em; }
       .hero-art { width: min(55vw, 235px); }
-      .hero-bottom { font-size: 8px; letter-spacing: 1px; }
+      .hero-bottom { font-size: 9px; letter-spacing: .6px; }
       .services { grid-template-columns: 1fr; gap: 10px; }
       .service { min-height: 205px; }
+      .section-action { align-items: flex-start; flex-direction: column; }
+      .process-grid { grid-template-columns: 1fr; }
+      .process-step { min-height: 200px; border-right: 0; border-bottom: 1px solid var(--line); }
+      .process-step:nth-child(2) { border-bottom: 1px solid var(--line); }
+      .process-step:last-child { border-bottom: 0; }
       .portfolio-grid { grid-template-columns: 1fr; gap: 34px; }
       .demo-visual { aspect-ratio: 1.13; }
-      .demo-badge { top: 12px; left: 12px; font-size: 7px; }
+      .demo-badge { top: 12px; left: 12px; font-size: 9px; }
       .motion-copy { font-size: clamp(46px, 13vw, 72px); }
-      .creator-caption { font-size: 9px; }
+      .creator-caption { font-size: 10px; }
       .audience-panel { grid-template-columns: 1fr; }
       .audience-card { min-height: 380px; padding: 48px var(--page-gutter); }
       .creators-card { border-left: 1px solid var(--line); border-top: 0; }
+      .contact-mark { font-size: 9px; letter-spacing: .7px; }
+      .faq-list { margin-top: 32px; }
       .footer-content { flex-wrap: wrap; }
       .footer-content > :last-child { width: 100%; }
     }
@@ -496,6 +677,15 @@
         animation-iteration-count: 1 !important;
         transition-duration: .01ms !important;
       }
+      .has-motion .reveal,
+      .has-motion .service,
+      .has-motion .process-step,
+      .has-motion .demo-card,
+      .has-motion .faq-item,
+      .has-motion .audience-card {
+        opacity: 1 !important;
+        transform: none !important;
+      }
     }
   </style>
 </head>
@@ -503,11 +693,16 @@
   <header class="site-header">
     <div class="container">
       <nav class="nav" aria-label="Hlavná navigácia">
-        <a class="logo" href="#" aria-label="UGCORA — domov">UGCORA.</a>
+        <a class="logo" href="#" aria-label="UGCORA — domov">
+          <img class="logo-mark" src="assets/ugcora-mark.png" alt="">
+          <span>UGCORA.</span>
+        </a>
         <div class="nav-links">
           <a href="#sluzby">SLUŽBY</a>
           <a href="#portfolio">PORTFÓLIO</a>
+          <a href="#postup">POSTUP</a>
           <a href="#pre-koho">PRE KOHO</a>
+          <a href="#faq">FAQ</a>
           <a class="nav-cta" href="#kontakt">KONTAKT ↗</a>
         </div>
       </nav>
@@ -528,7 +723,7 @@
         </div>
         <div class="hero-art" aria-hidden="true">
           <span class="orbit-dot"></span>
-          <span class="art-core">U.</span>
+          <span class="art-core"><img class="hero-mark" src="assets/ugcora-mark.png" alt=""></span>
           <span class="art-note">Real people. Real connection.</span>
         </div>
         <div class="hero-bottom" aria-hidden="true">
@@ -540,7 +735,7 @@
 
     <section id="sluzby">
       <div class="container">
-        <div class="section-heading">
+        <div class="section-heading reveal">
           <div>
             <p class="section-label">ČO ROBÍME</p>
             <h2>Obsah,<br>ktorý má<br>svoj dôvod.</h2>
@@ -550,7 +745,7 @@
             ktorý znie prirodzene, vystihuje vašu značku a osloví správnych ľudí.
           </p>
         </div>
-        <div class="services">
+        <div class="services reveal">
           <article class="service">
             <span class="service-number">01 / STRATÉGIA</span>
             <h3>UGC stratégia</h3>
@@ -567,12 +762,57 @@
             <p>Zabezpečíme autentické videá a fotografie pripravené pre vaše kanály.</p>
           </article>
         </div>
+        <div class="section-action">
+          <p>Nie ste si istí, čo vaša značka potrebuje? Začnime rozhovorom.</p>
+          <a class="button" href="#kontakt">PREBRAŤ MOŽNOSTI <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="process" id="postup">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div>
+            <p class="section-label">AKO TO FUNGUJE</p>
+            <h2>Od prvého<br>rozhovoru<br>po hotový obsah.</h2>
+          </div>
+          <p class="intro">
+            Jasný postup drží celý projekt prehľadný. Spoločne si ujasníme cieľ,
+            kreatívny smer aj očakávania ešte pred samotnou tvorbou.
+          </p>
+        </div>
+        <div class="process-grid reveal">
+          <article class="process-step">
+            <span class="process-number">01 / POČÚVAME</span>
+            <h3>Úvodná konzultácia</h3>
+            <p>Spoznáme vašu značku, publikum, ciele a zadanie projektu.</p>
+          </article>
+          <article class="process-step">
+            <span class="process-number">02 / PLÁNUJEME</span>
+            <h3>Kreatívna stratégia</h3>
+            <p>Navrhneme obsahový smer a formáty podľa vášho briefu.</p>
+          </article>
+          <article class="process-step">
+            <span class="process-number">03 / TVORÍME</span>
+            <h3>Výber tvorcov a produkcia</h3>
+            <p>Vyberieme vhodných tvorcov a zorganizujeme dohodnutú tvorbu obsahu.</p>
+          </article>
+          <article class="process-step">
+            <span class="process-number">04 / ODOVZDÁVAME</span>
+            <h3>Finálne výstupy</h3>
+            <p>Odovzdáme hotový obsah a dohodnuté podklady podľa projektu.</p>
+          </article>
+        </div>
+        <div class="section-action">
+          <p>Každý projekt začína dobrým briefom.</p>
+          <a class="button" href="#kontakt">ZAČAŤ KONZULTÁCIU <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
     </section>
 
     <section class="portfolio" id="portfolio">
       <div class="container">
-        <div class="section-heading">
+        <div class="section-heading reveal">
           <div>
             <p class="section-label">DEMO KONCEPTY</p>
             <h2>Možnosti,<br>nie sľuby.</h2>
@@ -582,7 +822,7 @@
             Nejde o skutočné kampane ani o prácu pre klientov.
           </p>
         </div>
-        <div class="portfolio-grid">
+        <div class="portfolio-grid reveal">
           <article class="demo-card">
             <div class="demo-visual demo-visual--product" role="img" aria-label="Abstraktná demo ilustrácia produktového videa">
               <span class="demo-badge">DEMO · NIE JE KLIENTSKA PRÁCA</span>
@@ -638,11 +878,15 @@
             <p class="demo-description">Typografický koncept navrhnutý pre sociálne siete.</p>
           </article>
         </div>
+        <div class="section-action">
+          <p>Máte predstavu o formáte? Preberme ju spolu.</p>
+          <a class="button" href="#kontakt">VYTVORIŤ VÁŠ KONCEPT <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
     </section>
 
     <section class="audience" id="pre-koho" aria-label="Spolupráca so značkami a tvorcami">
-      <div class="audience-panel">
+      <div class="audience-panel reveal">
         <div class="audience-card brands-card" id="znacky">
           <p class="section-label">PRE ZNAČKY</p>
           <h2>Vaša značka.<br>Nový spôsob komunikácie.</h2>
@@ -664,23 +908,109 @@
       </div>
     </section>
 
+    <section class="faq" id="faq">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div>
+            <p class="section-label">FAQ</p>
+            <h2>Dobré vedieť<br>pred štartom.</h2>
+          </div>
+          <p class="intro">
+            Každá spolupráca sa prispôsobuje konkrétnemu zadaniu. Tu sú odpovede
+            na otázky, ktoré nám pomôžu začať spoločný rozhovor.
+          </p>
+        </div>
+        <div class="faq-list reveal">
+          <details class="faq-item">
+            <summary>Čo zahŕňajú UGC služby?</summary>
+            <p>
+              Podľa zadania môžu zahŕňať kreatívnu stratégiu, výber tvorcov,
+              produkciu videí alebo fotografií a odovzdanie finálnych výstupov.
+              Rozsah si potvrdíme ešte pred začiatkom projektu.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>Koľko stojí UGC projekt?</summary>
+            <p>
+              Cena závisí od rozsahu, počtu a typu výstupov, zapojenia tvorcov
+              a dohodnutých práv na použitie obsahu. Po úvodnom briefingu pripravíme
+              ponuku na mieru; pevný cenník bez znalosti zadania nesľubujeme.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>Ako vyberáte tvorcov?</summary>
+            <p>
+              Výber vychádza z briefu, štýlu značky, cieľovej skupiny, formátu
+              a dostupnosti tvorcov. Návrhy tvorcov a ich zapojenie si prejdeme
+              s vami pred potvrdením produkcie.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>Ako dlho trvá dodanie obsahu?</summary>
+            <p>
+              Časový plán závisí od rozsahu projektu, dostupnosti tvorcov a počtu
+              výstupov. Konkrétny harmonogram dohodneme po briefingu pred začiatkom
+              spolupráce.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>Ako fungujú práva na použitie obsahu?</summary>
+            <p>
+              Kanály, územie, obdobie použitia aj prípadné platené nasadenie
+              dohodneme individuálne a písomne pred produkciou. Rozsah práv
+              preto závisí od konkrétneho projektu.
+            </p>
+          </details>
+        </div>
+        <div class="section-action faq-action">
+          <p>Máte inú otázku? Ozvite sa nám.</p>
+          <a class="button" href="#kontakt">POROZPRÁVAŤ SA <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
     <section class="contact" id="kontakt">
       <div class="container">
-        <p class="section-label">ZAČNIME SPOLU</p>
-        <h2>Máte značku?<br>Máme nápad.</h2>
-        <p class="intro">Povedzte nám, čo chcete dosiahnuť. Spoločne nájdeme správny príbeh.</p>
-        <a class="button" href="mailto:ugcora.agency@gmail.com">NAPÍŠTE NÁM <span aria-hidden="true">↗</span></a>
-        <span class="contact-mark">CONTENT THAT CONNECTS · SLOVAKIA & CZECH REPUBLIC</span>
+        <div class="contact-layout reveal">
+          <div class="contact-copy">
+            <p class="section-label">ZAČNIME SPOLU</p>
+            <h2>Máte značku?<br>Máme nápad.</h2>
+            <p class="intro">Povedzte nám, čo chcete dosiahnuť. Spoločne nájdeme správny príbeh.</p>
+            <a class="button contact-button" href="mailto:ugcora.agency@gmail.com">
+              NAPÍŠTE NÁM <span aria-hidden="true">↗</span>
+            </a>
+            <span class="contact-email">ugcora.agency@gmail.com</span>
+            <span class="contact-mark">CONTENT THAT CONNECTS · SLOVAKIA & CZECH REPUBLIC</span>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
   <footer>
     <div class="container footer-content">
-      <a class="logo" href="#" aria-label="UGCORA — domov">UGCORA.</a>
+      <a class="logo" href="#" aria-label="UGCORA — domov">
+        <img class="logo-mark" src="assets/ugcora-mark.png" alt="">
+        <span>UGCORA.</span>
+      </a>
       <span>CONTENT THAT CONNECTS.</span>
       <span>© 2026 UGCORA</span>
     </div>
   </footer>
+  <script>
+    if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('has-motion');
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
+
+      document.querySelectorAll('.reveal').forEach(element => revealObserver.observe(element));
+    }
+  </script>
 </body>
 </html>
