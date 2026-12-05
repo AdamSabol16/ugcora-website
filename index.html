@@ -689,13 +689,25 @@
       to { opacity: 1; transform: translateY(0); }
     }
     @media (max-width: 800px) {
-      .nav { gap: 18px; }
-      .nav-links { gap: 12px; font-size: 11px; letter-spacing: .6px; }
+      .nav {
+        min-height: 0;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 14px 0;
+      }
+      .nav-links {
+        width: 100%;
+        justify-content: space-between;
+        gap: 8px;
+        font-size: 12px;
+        letter-spacing: .3px;
+      }
+      .nav-links a { min-height: 40px; display: inline-flex; align-items: center; }
       .hero {
         min-height: 690px;
         grid-template-columns: 1fr;
         align-content: center;
-        gap: 42px;
+        gap: 34px;
       }
       .hero-art { width: min(48vw, 280px); justify-self: center; }
       .art-note { right: -25%; bottom: 15%; }
@@ -713,21 +725,37 @@
       .audience-card { min-height: 420px; }
     }
     @media (max-width: 600px) {
-      :root { --page-gutter: 22px; }
-      .nav { min-height: 70px; gap: 15px; }
+      :root { --page-gutter: 20px; }
       .logo { font-size: 23px; }
-      .nav { flex-wrap: wrap; padding: 14px 0; row-gap: 12px; }
-      .nav-links { width: 100%; justify-content: space-between; gap: 8px; font-size: 11px; letter-spacing: .15px; }
-      .nav-links a[href="#pre-koho"] { display: none; }
-      .hero { min-height: 690px; padding-top: 72px; padding-bottom: 85px; }
-      h1 { font-size: clamp(58px, 14vw, 86px); letter-spacing: -.08em; }
-      .hero-art { width: min(55vw, 235px); }
-      .hero-bottom { font-size: 10px; letter-spacing: .4px; }
+      .logo-mark { height: 28px; }
+      .nav { row-gap: 6px; }
+      .nav-links {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        justify-content: stretch;
+        gap: 2px 8px;
+        font-size: 12px;
+        letter-spacing: .1px;
+      }
+      .nav-links a { min-height: 38px; }
+      section { padding: 70px 0; }
+      .hero { min-height: 0; padding: 54px 0 82px; gap: 30px; }
+      h1 { font-size: clamp(51px, 16vw, 86px); letter-spacing: -.08em; }
+      .hero-art { width: min(55vw, 230px); }
+      .hero-bottom {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+        bottom: 14px;
+        font-size: 11px;
+        letter-spacing: .3px;
+      }
       .services { grid-template-columns: 1fr; gap: 10px; }
-      .service { min-height: 205px; }
+      .service { min-height: 190px; padding: 24px; }
       .section-action { align-items: flex-start; flex-direction: column; }
       .process-grid { grid-template-columns: 1fr; }
-      .process-step { min-height: 200px; border-right: 0; border-bottom: 1px solid var(--line); }
+      .process-step { min-height: 170px; padding: 24px 18px; border-right: 0; border-bottom: 1px solid var(--line); }
       .process-step:nth-child(2) { border-bottom: 1px solid var(--line); }
       .process-step:last-child { border-bottom: 0; }
       .portfolio-grid { grid-template-columns: 1fr; gap: 34px; }
@@ -736,12 +764,18 @@
       .motion-copy { font-size: clamp(46px, 13vw, 72px); }
       .creator-caption { font-size: 12px; }
       .audience-panel { grid-template-columns: 1fr; }
-      .audience-card { min-height: 380px; padding: 48px var(--page-gutter); }
+      .audience-card { min-height: 0; padding: 42px var(--page-gutter); }
+      .audience-card h2 { font-size: clamp(36px, 9vw, 50px); }
       .creators-card { border-left: 1px solid var(--line); border-top: 0; }
       .contact-mark { font-size: 11px; letter-spacing: .5px; }
       .faq-list { margin-top: 32px; }
-      .footer-content { flex-wrap: wrap; }
-      .footer-content > :last-child { width: 100%; }
+      .footer-content { flex-direction: column; align-items: center; gap: 14px; text-align: center; }
+      .footer-content > :last-child { width: auto; }
+    }
+    @media (max-width: 380px) {
+      .nav-links { font-size: 11px; }
+      .button { gap: 12px; padding: 0 16px; font-size: 12px; letter-spacing: .6px; }
+      .hero-bottom { font-size: 10px; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
