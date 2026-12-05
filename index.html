@@ -739,9 +739,25 @@
       }
       .nav-links a { min-height: 38px; }
       section { padding: 70px 0; }
-      .hero { min-height: 0; padding: 54px 0 82px; gap: 30px; }
-      h1 { font-size: clamp(51px, 16vw, 86px); letter-spacing: -.08em; }
-      .hero-art { width: min(55vw, 230px); }
+      .hero { min-height: 0; padding: 54px 0 82px; gap: 34px; }
+      h1 {
+        margin-bottom: 24px;
+        font-size: clamp(50px, 15.2vw, 80px);
+        line-height: .96;
+        letter-spacing: -.075em;
+      }
+      h1 span { display: block; }
+      .hero-text { line-height: 1.55; }
+      .hero-art { width: min(55vw, 220px); }
+      .art-note {
+        right: 0;
+        bottom: -24px;
+        left: 0;
+        font-size: 10px;
+        letter-spacing: .8px;
+        text-align: center;
+        white-space: nowrap;
+      }
       .hero-bottom {
         display: flex;
         flex-direction: column;
@@ -754,6 +770,8 @@
       .services { grid-template-columns: 1fr; gap: 10px; }
       .service { min-height: 190px; padding: 24px; }
       .section-action { align-items: flex-start; flex-direction: column; }
+      .section-heading h2, .audience-card h2 { line-height: 1.05; }
+      .section-heading .intro { line-height: 1.6; }
       .process-grid { grid-template-columns: 1fr; }
       .process-step { min-height: 170px; padding: 24px 18px; border-right: 0; border-bottom: 1px solid var(--line); }
       .process-step:nth-child(2) { border-bottom: 1px solid var(--line); }
