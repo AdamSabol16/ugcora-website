@@ -259,6 +259,56 @@
     }
     .section-action p { margin: 0; color: var(--gray); font-size: 16px; }
 
+    .transition-band {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(18px, 2.8vw, 34px) 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .transition-band--lime {
+      border-color: var(--lime);
+      background: var(--lime);
+      color: var(--black);
+    }
+    .transition-band--outline { background: #141414; }
+    .transition-track {
+      display: flex;
+      width: max-content;
+      animation: marquee 34s linear infinite;
+      will-change: transform;
+    }
+    .transition-band--outline .transition-track { animation-direction: reverse; animation-duration: 42s; }
+    .transition-group {
+      display: flex;
+      flex: 0 0 auto;
+      align-items: center;
+      gap: clamp(22px, 4vw, 54px);
+      padding-right: clamp(22px, 4vw, 54px);
+    }
+    .transition-group span {
+      font-size: clamp(22px, 3.4vw, 42px);
+      font-weight: 900;
+      letter-spacing: -.055em;
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .transition-group .transition-symbol {
+      color: var(--lime);
+      font-size: clamp(20px, 2.8vw, 34px);
+    }
+    .transition-band--lime .transition-group .transition-symbol { color: var(--black); }
+    .transition-band:hover .transition-track { animation-play-state: paused; }
+    .visually-hidden {
+      width: 1px;
+      height: 1px;
+      position: absolute;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      clip-path: inset(50%);
+    }
+
     .process { border-top: 1px solid var(--line); }
     .process-grid {
       display: grid;
@@ -656,6 +706,9 @@
       from { opacity: 0; transform: translateY(-10px); }
       to { opacity: 1; transform: translateY(0); }
     }
+    @keyframes marquee {
+      to { transform: translateX(-50%); }
+    }
     @keyframes rise-in {
       from { opacity: 0; transform: translateY(18px); }
       to { opacity: 1; transform: translateY(0); }
@@ -697,6 +750,8 @@
       .hero-bottom { font-size: 10px; letter-spacing: .4px; }
       .services { grid-template-columns: 1fr; gap: 10px; }
       .service { min-height: 205px; }
+      .transition-band { padding: 16px 0; }
+      .transition-group span { font-size: clamp(22px, 7vw, 30px); }
       .section-action { align-items: flex-start; flex-direction: column; }
       .process-grid { grid-template-columns: 1fr; }
       .process-step { min-height: 200px; border-right: 0; border-bottom: 1px solid var(--line); }
@@ -732,6 +787,7 @@
         transform: none !important;
       }
       .scroll-progress span { transition: none !important; }
+      .transition-track { animation: none !important; transform: none !important; }
     }
   </style>
 </head>
@@ -815,6 +871,24 @@
         </div>
       </div>
     </section>
+
+    <div class="transition-band transition-band--lime">
+      <p class="visually-hidden">Stratégia, kreativita, tvorba a spojenie.</p>
+      <div class="transition-track" aria-hidden="true">
+        <div class="transition-group">
+          <span>STRATÉGIA</span><span class="transition-symbol">✳</span>
+          <span>KREATIVITA</span><span class="transition-symbol">✳</span>
+          <span>TVORBA</span><span class="transition-symbol">✳</span>
+          <span>SPOJENIE</span><span class="transition-symbol">✳</span>
+        </div>
+        <div class="transition-group">
+          <span>STRATÉGIA</span><span class="transition-symbol">✳</span>
+          <span>KREATIVITA</span><span class="transition-symbol">✳</span>
+          <span>TVORBA</span><span class="transition-symbol">✳</span>
+          <span>SPOJENIE</span><span class="transition-symbol">✳</span>
+        </div>
+      </div>
+    </div>
 
     <section class="process" id="postup">
       <div class="container">
@@ -931,6 +1005,22 @@
         </div>
       </div>
     </section>
+
+    <div class="transition-band transition-band--outline">
+      <p class="visually-hidden">Autentický obsah, skutočné príbehy, lepšie spojenie.</p>
+      <div class="transition-track" aria-hidden="true">
+        <div class="transition-group">
+          <span>AUTENTICKÝ OBSAH</span><span class="transition-symbol">↗</span>
+          <span>SKUTOČNÉ PRÍBEHY</span><span class="transition-symbol">↗</span>
+          <span>LEPŠIE SPOJENIE</span><span class="transition-symbol">↗</span>
+        </div>
+        <div class="transition-group">
+          <span>AUTENTICKÝ OBSAH</span><span class="transition-symbol">↗</span>
+          <span>SKUTOČNÉ PRÍBEHY</span><span class="transition-symbol">↗</span>
+          <span>LEPŠIE SPOJENIE</span><span class="transition-symbol">↗</span>
+        </div>
+      </div>
+    </div>
 
     <section class="audience" id="pre-koho" aria-label="Spolupráca so značkami a tvorcami">
       <div class="audience-panel reveal">
