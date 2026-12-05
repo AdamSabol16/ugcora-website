@@ -1,0 +1,250 @@
+
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UGCORA — Content That Connects</title>
+  <meta name="description" content="UGCORA prepája značky s tvorcami obsahu na Slovensku a v Česku.">
+  <style>
+    :root {
+      --black: #101010;
+      --white: #f7f7f5;
+      --lime: #d7ff00;
+      --gray: #a4a4a0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1120px, 90%); margin: auto; }
+
+    header {
+      padding: 25px 0;
+      border-bottom: 1px solid #292929;
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      color: var(--lime);
+      font-size: 27px;
+      font-weight: 900;
+      letter-spacing: -1.5px;
+    }
+    .nav-links { display: flex; gap: 30px; font-size: 13px; }
+    .nav-links a:hover { color: var(--lime); }
+
+    .hero {
+      min-height: 680px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 100px 0;
+    }
+    .eyebrow {
+      color: var(--lime);
+      font-size: 12px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 25px;
+    }
+    h1 {
+      font-size: clamp(58px, 10vw, 125px);
+      line-height: .94;
+      letter-spacing: -7px;
+      font-weight: 900;
+      margin-bottom: 35px;
+    }
+    h1 span { color: var(--lime); }
+    .hero-text {
+      max-width: 510px;
+      color: var(--gray);
+      font-size: 17px;
+      margin-bottom: 35px;
+    }
+    .button {
+      display: inline-block;
+      background: var(--lime);
+      color: var(--black);
+      padding: 16px 25px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      transition: .2s;
+    }
+    .button:hover { background: white; transform: translateY(-3px); }
+
+    section { padding: 100px 0; }
+    .section-label {
+      color: var(--lime);
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-size: 11px;
+      margin-bottom: 20px;
+    }
+    h2 {
+      font-size: clamp(36px, 6vw, 65px);
+      line-height: 1.05;
+      letter-spacing: -2px;
+      margin-bottom: 25px;
+    }
+    .intro { max-width: 650px; color: var(--gray); }
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 45px;
+    }
+    .service {
+      border: 1px solid #333;
+      padding: 30px;
+      min-height: 220px;
+    }
+    .service-number { color: var(--lime); font-size: 13px; }
+    .service h3 { margin: 35px 0 12px; font-size: 20px; }
+    .service p { color: var(--gray); font-size: 14px; }
+
+    .highlight {
+      background: var(--lime);
+      color: var(--black);
+    }
+    .highlight .section-label { color: #424b00; }
+    .highlight .intro { color: #333; }
+    .highlight .button {
+      background: var(--black);
+      color: white;
+      margin-top: 30px;
+    }
+
+    .contact {
+      border-top: 1px solid #333;
+      text-align: center;
+    }
+    .contact h2 { max-width: 750px; margin: 0 auto 25px; }
+    .contact p { color: var(--gray); margin-bottom: 30px; }
+
+    footer {
+      border-top: 1px solid #292929;
+      padding: 25px 0;
+      color: var(--gray);
+      font-size: 12px;
+    }
+    footer .container {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+    }
+
+    @media (max-width: 700px) {
+      .nav-links { gap: 12px; font-size: 11px; }
+      h1 { letter-spacing: -3px; }
+      .hero { min-height: 570px; }
+      .services { grid-template-columns: 1fr; }
+      section { padding: 75px 0; }
+      footer .container { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <nav>
+        <a class="logo" href="#">UGCORA.</a>
+        <div class="nav-links">
+          <a href="#sluzby">SLUŽBY</a>
+          <a href="#znacky">PRE ZNAČKY</a>
+          <a href="#kontakt">KONTAKT</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <section class="hero">
+        <p class="eyebrow">UGC AGENCY · SLOVAKIA & CZECH REPUBLIC</p>
+        <h1>CONTENT<br>THAT <span>CONNECTS.</span></h1>
+        <p class="hero-text">
+          Prepájame značky s tvorcami, ktorí premieňajú
+          autentický obsah na skutočné spojenie so zákazníkmi.
+        </p>
+        <div>
+          <a class="button" href="#kontakt">POĎME SPOLUPRACOVAŤ ↗</a>
+        </div>
+      </section>
+    </div>
+
+    <section id="sluzby">
+      <div class="container">
+        <p class="section-label">ČO ROBÍME</p>
+        <h2>Obsah, ktorý<br>má svoj dôvod.</h2>
+        <p class="intro">
+          Pomáhame značkám komunikovať prirodzenejšie.
+          Spájame ich s tvorcami a pripravujeme obsah,
+          ktorý dokáže zaujať správne publikum.
+        </p>
+
+        <div class="services">
+          <article class="service">
+            <span class="service-number">01 / STRATÉGIA</span>
+            <h3>UGC stratégia</h3>
+            <p>Hľadáme správny kreatívny smer a typ obsahu pre vašu značku.</p>
+          </article>
+          <article class="service">
+            <span class="service-number">02 / TVORCOVIA</span>
+            <h3>Creator matching</h3>
+            <p>Prepájame značky s tvorcami, ktorí zodpovedajú ich identite.</p>
+          </article>
+          <article class="service">
+            <span class="service-number">03 / OBSAH</span>
+            <h3>UGC produkcia</h3>
+            <p>Organizujeme tvorbu autentických videí a fotografií pre značky.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="highlight" id="znacky">
+      <div class="container">
+        <p class="section-label">PRE ZNAČKY</p>
+        <h2>Vaša značka.<br>Nový spôsob komunikácie.</h2>
+        <p class="intro">
+          Chcete obsah, ktorý pôsobí prirodzene a oslovuje
+          vašich zákazníkov? Poďme spoločne vytvoriť niečo,
+          čo má hodnotu.
+        </p>
+        <a class="button" href="#kontakt">ZAČNIME SPOLUPRÁCU ↗</a>
+      </div>
+    </section>
+
+    <section class="contact" id="kontakt">
+      <div class="container">
+        <p class="section-label">KONTAKT</p>
+        <h2>Máte značku?<br>Máme nápad.</h2>
+        <p>Ozvite sa nám a porozprávajme sa o vašom projekte.</p>
+        <a class="button" href="mailto:DOPLN_SVOJ_EMAIL">NAPÍŠTE NÁM ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <span class="logo">UGCORA.</span>
+      <span>CONTENT THAT CONNECTS.</span>
+      <span>© 2026 UGCORA</span>
+    </div>
+  </footer>
+
+</body>
+</html>
