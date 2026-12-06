@@ -100,8 +100,7 @@
     .nav-links a:hover { color: var(--lime); }
     .nav-cta { color: var(--lime); }
     .nav-cta { display: inline-flex; align-items: center; gap: 7px; }
-    .nav-cta .arrow-icon { width: 8px; height: 8px; flex-basis: 8px; }
-    .nav-cta .arrow-icon::after { width: 11px; }
+    .nav-cta .arrow-icon { width: 12px; height: 12px; flex-basis: 12px; }
 
     .hero {
       min-height: min(790px, calc(100svh - 82px));
@@ -155,27 +154,15 @@
       transition: background .2s ease, color .2s ease, transform .2s ease;
     }
     .button:hover { background: var(--white); transform: translateY(-3px); }
-    .button span { transition: transform .2s ease; }
-    .button:hover span { transform: translate(3px, -2px); }
+    .button .arrow-icon { transition: transform .2s ease; }
+    .button:hover .arrow-icon { transform: translate(3px, 0); }
     .arrow-icon {
-      width: 10px;
-      height: 10px;
-      flex: 0 0 10px;
-      position: relative;
+      width: 14px;
+      height: 14px;
+      flex: 0 0 14px;
       display: inline-block;
-      border-top: 1.5px solid currentColor;
-      border-right: 1.5px solid currentColor;
-    }
-    .arrow-icon::after {
-      content: "";
-      width: 13px;
-      height: 1.5px;
-      position: absolute;
-      right: -2px;
-      bottom: -1px;
-      background: currentColor;
-      transform: rotate(-45deg);
-      transform-origin: right center;
+      overflow: visible;
+      vertical-align: middle;
     }
     .hero-art {
       width: min(100%, 410px);
@@ -1064,7 +1051,7 @@
           <a href="#postup">POSTUP</a>
           <a href="#pre-koho">PRE KOHO</a>
           <a href="#faq">FAQ</a>
-          <a class="nav-cta" href="#kontakt">KONTAKT <span class="arrow-icon" aria-hidden="true"></span></a>
+          <a class="nav-cta" href="#kontakt">KONTAKT <svg class="arrow-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
       </nav>
     </div>
@@ -1080,7 +1067,7 @@
             Prepájame značky s tvorcami, ktorí premieňajú autentický obsah
             na skutočné spojenie so zákazníkmi.
           </p>
-          <a class="button" href="#kontakt">POĎME SPOLUPRACOVAŤ <span class="arrow-icon" aria-hidden="true"></span></a>
+          <a class="button" href="#kontakt">POĎME SPOLUPRACOVAŤ <svg class="arrow-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
         <div class="hero-art" aria-hidden="true">
           <span class="orbit-dot"></span>
@@ -1140,7 +1127,7 @@
         </div>
         <div class="section-action">
           <p>Nie ste si istí, čo vaša značka potrebuje? Začnime rozhovorom.</p>
-          <a class="button" href="#kontakt">PREBRAŤ MOŽNOSTI <span class="arrow-icon" aria-hidden="true"></span></a>
+          <a class="button" href="#kontakt">PREBRAŤ MOŽNOSTI <svg class="arrow-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
       </div>
     </section>
@@ -1187,7 +1174,7 @@
         </div>
         <div class="section-action">
           <p>Každý projekt začína dobrým briefom.</p>
-          <a class="button" href="#kontakt">ZAČAŤ KONZULTÁCIU <span class="arrow-icon" aria-hidden="true"></span></a>
+          <a class="button" href="#kontakt">ZAČAŤ KONZULTÁCIU <svg class="arrow-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
       </div>
     </section>
@@ -1203,7 +1190,7 @@
             Obsah, ktorý pôsobí prirodzene, buduje dôveru a pomáha vašej značke
             zostať v pamäti.
           </p>
-          <a class="button" href="#kontakt">TVORÍME PRE ZNAČKY <span class="arrow-icon" aria-hidden="true"></span></a>
+          <a class="button" href="#kontakt">TVORÍME PRE ZNAČKY <svg class="arrow-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
         <div class="audience-card creators-card" id="tvorcovia">
           <p class="section-label">PRE TVORCOV</p>
@@ -1212,7 +1199,7 @@
             Ste UGC tvorca alebo tvorca obsahu? Spojíme vás so značkami,
             ktoré ocenia váš osobitý pohľad.
           </p>
-          <a class="button" href="#kontakt">STAŇTE SA TVORCOM <span class="arrow-icon" aria-hidden="true"></span></a>
+          <a class="button" href="#kontakt">STAŇTE SA TVORCOM <svg class="arrow-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
       </div>
     </section>
@@ -1282,7 +1269,7 @@
         </div>
         <div class="section-action faq-action">
           <p>Máte inú otázku? Ozvite sa nám.</p>
-          <a class="button" href="#kontakt">POROZPRÁVAŤ SA <span class="arrow-icon" aria-hidden="true"></span></a>
+          <a class="button" href="#kontakt">POROZPRÁVAŤ SA <svg class="arrow-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
       </div>
     </section>
@@ -1295,7 +1282,7 @@
             <h2>Máte značku?<br>Máme nápad.</h2>
             <p class="intro">Povedzte nám, čo chcete dosiahnuť. Spoločne nájdeme správny príbeh.</p>
             <a class="button contact-button" href="mailto:ugcora.agency@gmail.com">
-              NAPÍŠTE NÁM <span class="arrow-icon" aria-hidden="true"></span>
+              NAPÍŠTE NÁM <svg class="arrow-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
             <span class="contact-email">ugcora.agency@gmail.com</span>
             <span class="contact-mark">CONTENT THAT CONNECTS · SLOVAKIA & CZECH REPUBLIC</span>
